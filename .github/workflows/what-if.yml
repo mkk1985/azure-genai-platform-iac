@@ -1,0 +1,27 @@
+name: Azure sandbox what-if
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+  id-token: write
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+    environment: sandbox
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - uses: Azure/login@514eba5804f0f7e4d1ff10eb33856fe14bc5f3f2 # v2
+        with:
+          client-id: ${{ vars.AZURE_CLIENT_ID }}
+          tenant-id: ${{ vars.AZURE_TENANT_ID }}
+          subscription-id: ${{ vars.AZURE_SUBSCRIPTION_ID }}
+      - name: Preview only
+        env:
+          AZURE_RG: ${{ vars.AZURE_RG }}
+        run: |
+          set -euo pipefail
+          test -n "$AZURE_RG"
+          az bicep install
+          az deployment group what-if --resource-group "$AZURE_RG" --template-file infra/main.bicep --parameters @infra/parameters.example.json

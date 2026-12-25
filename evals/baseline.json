@@ -1,0 +1,20 @@
+{
+  "suite": "platform_configuration",
+  "mode": "static",
+  "total": 12,
+  "passed": 12,
+  "checks": {
+    "https_only": true,
+    "no_shared_key": true,
+    "no_anonymous_blobs": true,
+    "tls_12": true,
+    "key_vault_rbac": true,
+    "key_vault_retention": true,
+    "no_http_ingress": true,
+    "user_assigned_identity": true,
+    "ai_keys_disabled": true,
+    "optional_ai_off": true,
+    "optional_data_access_off": true,
+    "oidc_preview_only": true
+  }
+}
